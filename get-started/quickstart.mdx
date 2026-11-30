@@ -10,13 +10,13 @@ This guide takes you from zero to a working API call in about five minutes. Pick
     Sign up at [app.synthesize.bio](https://app.synthesize.bio) and verify your email.
   </Step>
   <Step title="Generate an API key">
-    In the platform, open **Settings → API keys** and click **Create key**. Copy the key somewhere safe — you won't be able to view it again.
+    In the platform, open **Account → API Keys** ([app.synthesize.bio/account/api-keys](https://app.synthesize.bio/account/api-keys)) and click **+ Create API Key**. Copy the key somewhere safe. You won't be able to view it again.
 
     <Note>
       Treat the key like a password. Set it as an environment variable rather than checking it into source control:
 
       ```bash
-      export SYNTHBIO_API_KEY="sk-..."
+      export SYNTHESIZE_API_KEY="sk-..."
       ```
     </Note>
   </Step>
@@ -28,11 +28,10 @@ This guide takes you from zero to a working API call in about five minutes. Pick
         ```
 
         ```python
-        from pysynthbio import SynthbioClient
+        import pysynthbio
 
-        client = SynthbioClient()  # picks up SYNTHBIO_API_KEY
-        models = client.list_models()
-        print(models[0])
+        models = pysynthbio.list_models()  # picks up SYNTHESIZE_API_KEY
+        print(models)
         ```
 
         See the [Python SDK docs](/pysynthbio) for the full reference.
