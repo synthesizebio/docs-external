@@ -1,0 +1,160 @@
+---
+title: VERDICT Clinical Trial Forecasting
+description: Prepare clinical trials, run VERDICT forecasts, read reports and ask questions about them from Claude.
+---
+
+# VERDICT Clinical Trial Forecasting
+
+The VERDICT Clinical Trial Forecasting connector lets you prepare clinical trials, run
+VERDICT forecasts, read reports and ask questions about them from Claude. It is separate
+from the Synthesize Bio connector for gene expression that the other pages in this
+section describe.
+
+VERDICT uses AI models of human biology to forecast whether a clinical trial will meet
+its primary endpoints, with predicted safety for each arm.
+
+<Warning>
+  Forecasts are model estimates for research and planning. They are not guarantees, and
+  not medical, regulatory or investment advice. You review and confirm every trial before
+  it runs: the connector refuses to start a forecast without your confirmation.
+</Warning>
+
+## Who can use it
+
+Anyone with a VERDICT account in a workspace with VERDICT access: an active subscription
+or a free trial period. If your workspace's access has ended, the connector says so and
+links to billing, where a workspace owner can subscribe.
+
+## Sign up with an invite code
+
+<Steps>
+  <Step title="Open the sign-up page">
+    Go to [verdict.synthesize.bio/signup](https://verdict.synthesize.bio/signup), or
+    select **Sign up** on the connect screen when you connect from Claude.
+  </Step>
+  <Step title="Enter your code and email">
+    Enter your 5-character invite code and your email address.
+  </Step>
+  <Step title="Follow the emailed link">
+    Open the link we email you, enter your name and name your workspace. This creates a
+    trial workspace with VERDICT access.
+  </Step>
+  <Step title="Finish connecting">
+    If you started from the connect screen, you return to it to finish connecting.
+  </Step>
+</Steps>
+
+Open the emailed link in the browser where you started, within 30 minutes. If it is too
+late, your account still exists: connect again and sign in.
+
+An invite code creates a new account. If your email address already has a VERDICT
+account, sign in instead.
+
+No invite code? Email [platform@synthesize.bio](mailto:platform@synthesize.bio).
+
+## Connect Claude to VERDICT
+
+<Steps>
+  <Step title="Add the connector">
+    In Claude, open [**Settings** > **Connectors**](https://claude.ai/settings/connectors)
+    and add a custom connector with the URL `https://verdict.synthesize.bio/api/mcp`.
+    Where the connector directory lists **VERDICT Clinical Trial Forecasting**, you can
+    select it there instead.
+  </Step>
+  <Step title="Sign in to VERDICT">
+    Sign in with an emailed link, Google or SSO. There are no passwords.
+  </Step>
+  <Step title="Approve the connection">
+    Choose the workspace and select **Allow**. The connection acts for you in that one
+    VERDICT workspace.
+  </Step>
+</Steps>
+
+## What you can do
+
+A forecast has three steps: prepare the trial, review and confirm it, then run it and
+read the report a few minutes later.
+
+### Check your account
+
+`verdict_account` (read-only). Which account and workspace the connection uses, and
+whether its access is active.
+
+> Which VERDICT workspace am I connected to, and is my access active?
+
+### Prepare a trial
+
+`verdict_prepare_trial` (read-only). From a ClinicalTrials.gov NCT ID or a free-text
+description of the design, population, arms, treatments and endpoints. Nothing runs. You
+get a summary, the imported values to check, values VERDICT proposed because the source
+did not state them, and any analyses that cannot run. To change something, describe the
+correction and the trial is prepared again. An NCT ID is immediate; a description takes
+one to two minutes.
+
+> Prepare NCT02578680 (KEYNOTE-189) for a VERDICT forecast and show me what would run.
+
+### Run a forecast
+
+`verdict_run_trial` (writes). Starts a forecast for the trial you reviewed and confirmed.
+Without your confirmation the run is refused. Starting the same trial again returns the
+same run. A run takes a few minutes.
+
+> That looks right. Run it.
+
+### Read a report
+
+`verdict_get_trial_report` (read-only). The run's status and, once it has finished:
+
+- the estimates for each analysis;
+- efficacy, safety and biology results;
+- why the forecast is what it is, what would change it and how far to trust it;
+- similar earlier trials;
+- adverse-event rates by arm;
+- the largest gene and pathway changes;
+- a link to the full interactive report in the VERDICT app.
+
+> Show me the report. Why is the forecast what it is, and how far should I trust it?
+
+### Ask about a report
+
+`verdict_ask_about_report` (read-only). Ask why the report says what it says. Answers cite
+comparable trials from VERDICT's trial database; those trials are context, not how the
+model computed the forecast. Values the assistant could not check against its sources are
+listed separately. An answer can take a minute or more.
+
+> Which comparable trials support the safety forecast for the experimental arm?
+
+## Example: a trial you describe
+
+> With VERDICT, forecast this trial: a randomized, double-blind phase 3 trial in about 670
+> postmenopausal women with HR-positive, HER2-negative advanced breast cancer and no prior
+> systemic therapy for advanced disease, comparing ribociclib 600 mg daily (3 weeks on, 1
+> off) plus letrozole 2.5 mg daily with placebo plus letrozole. Primary endpoint:
+> progression-free survival. Check the design with me before running it.
+
+## Data
+
+Inputs are trial designs. The connector does not handle patient-level or personal health
+data. To import a registered trial it reads the public ClinicalTrials.gov registry.
+Trials, runs and reports are saved in your VERDICT workspace. The connector does not read
+your Claude chat history, memory or files.
+
+See the [privacy policy](https://www.synthesize.bio/privacy) and
+[terms](https://www.synthesize.bio/terms).
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| "This workspace's VERDICT access has ended." | The workspace has no active subscription or free period. A workspace owner can subscribe from the billing link in the message. |
+| The connect screen says the workspace has no active subscription or free period. | The connector is only for workspaces with VERDICT access. Sign up with an invite code, or ask your workspace owner. |
+| The emailed link did not bring you back to Claude. | Open it in the browser where you started connecting, within 30 minutes. If it is too late, connect again and sign in. |
+| No email arrived after you entered an invite code. | The address may already have a VERDICT account: sign in instead. Otherwise check the code and try again. |
+| The run was refused without confirmation. | Review the prepared trial's summary, the values to check and the proposed values, then confirm it. |
+| The trial was refused as changed. | It was edited after it was prepared, or VERDICT's models were updated. Prepare it again. |
+| Some analyses cannot run. | Preparing lists the analyses VERDICT's models cannot score for this trial and why. The others still run. |
+| The report is not ready. | Runs take a few minutes. Ask again shortly. |
+
+## Support
+
+Email [platform@synthesize.bio](mailto:platform@synthesize.bio).
