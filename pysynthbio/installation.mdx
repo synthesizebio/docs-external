@@ -1,0 +1,84 @@
+---
+title: "Installation"
+description: "Install pysynthbio from PyPI, source, or a GitHub release."
+---
+
+## Prerequisites
+
+To use `pysynthbio`, first create an account at [app.synthesize.bio](https://app.synthesize.bio/).
+
+If you want to store your API token in the system keyring, you'll also need the optional `keyring` package. It's installed by default in `pysynthbio` 2.2.1 and later.
+
+## Standard installation
+
+Install the latest stable version from PyPI:
+
+```bash
+pip install pysynthbio
+```
+
+Verify the install:
+
+```bash
+pip show pysynthbio
+```
+
+## Optional extras
+
+Some features need extra packages. Install them with an extra:
+
+| Extra | Adds | Needed for |
+|---|---|---|
+| `verdict` | matplotlib, IPython | Notebook displays and charts for [VERDICT trial results](/pysynthbio/verdict/trial-results) |
+| `self_hosted` | pyarrow | [Self-hosted models](/pysynthbio/self-hosted) |
+| `all` | All of the above | Every optional feature |
+| `secure` | Nothing extra | Kept so older install commands still work; keyring is now always installed |
+
+```bash
+pip install "pysynthbio[verdict]"
+pip install "pysynthbio[self_hosted]"
+pip install "pysynthbio[all]"
+```
+
+## Development installation
+
+Install the latest development version directly from GitHub:
+
+```bash
+pip install "git+https://github.com/synthesizebio/pysynthbio.git"
+```
+
+To work on `pysynthbio` itself, clone it and install it with [uv](https://docs.astral.sh/uv/), which uses the pinned versions in `uv.lock`:
+
+```bash
+git clone https://github.com/synthesizebio/pysynthbio.git
+cd pysynthbio
+uv sync --locked --all-extras --dev
+uv run pytest
+```
+
+## Installing from a GitHub release
+
+You can also install a specific tagged version directly from a GitHub release. This is useful for testing pre-releases or pinning to a specific tag.
+
+<Steps>
+  <Step title="Find the release">
+    Go to the [releases page](https://github.com/synthesizebio/pysynthbio/releases) and find the tag you want, such as `v3.0.2`.
+  </Step>
+  <Step title="Download the asset">
+    Expand the release's **Assets** section and download the `.whl` (preferred) or `.tar.gz`.
+  </Step>
+  <Step title="Install with pip">
+    ```bash
+    # Wheel
+    pip install /path/to/pysynthbio-3.0.2-py3-none-any.whl
+
+    # Source distribution
+    pip install /path/to/pysynthbio-3.0.2.tar.gz
+    ```
+  </Step>
+</Steps>
+
+<Card title="Next: Get started" icon="arrow-right" href="/pysynthbio/getting-started">
+  Authenticate and make your first prediction.
+</Card>
