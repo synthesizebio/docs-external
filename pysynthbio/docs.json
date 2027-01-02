@@ -1,0 +1,36 @@
+{
+  "name": "pysynthbio",
+  "description": "Mintlify navigation for the pysynthbio Python SDK docs.",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Python SDK",
+        "pages": [
+          "index",
+          "installation",
+          "getting-started",
+          "available-metadata",
+          {
+            "group": "Models",
+            "pages": [
+              "models/baseline",
+              "models/reference-conditioning",
+              "models/metadata-prediction",
+              "models/gem-2"
+            ]
+          },
+          {
+            "group": "VERDICT",
+            "pages": [
+              "verdict/client",
+              "verdict/trial-design",
+              "verdict/trial-results"
+            ]
+          },
+          "self-hosted",
+          "license"
+        ]
+      }
+    ]
+  }
+}
